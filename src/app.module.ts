@@ -5,9 +5,11 @@ import { CustomersModule } from './customers/customers.module';
 import { VendorsModule } from './vendors/vendors.module';
 import { VendorsController } from './vendors/vendors.controller';
 import { BrandsModule } from './brands/brands.module';
+import { PrismaModule } from './prisma/prisma.module';
+
 
 @Module({
-  imports: [CustomersModule, VendorsModule, BrandsModule],
+  imports: [CustomersModule, VendorsModule, BrandsModule, PrismaModule],
   controllers: [AppController, VendorsController],
   providers: [AppService],
 })

@@ -1,7 +1,13 @@
+import { BrandsService } from './brands.service';
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 
 @Controller('brands')
 export class BrandsController {
+ 
+  constructor(
+    private brandsService : BrandsService
+  ){}
+
 
   @Post()
   create() {
@@ -10,7 +16,7 @@ export class BrandsController {
 
   @Get()
   findAll() {
-    return "aqui se van a consultar todas las brands";
+    return this.brandsService.findAll();
   }
 
   //consultar un resource por ID
